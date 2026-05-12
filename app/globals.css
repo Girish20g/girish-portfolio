@@ -2,26 +2,326 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap");
+
+/* ── Dark theme (default) ─────────────────────────────── */
+:root,
+.dark {
+  --background: #050c18;          /* deep navy-black */
+  --foreground: #e2e8f0;          /* soft slate-white */
+  --primary: #22d3ee;             /* electric cyan */
+  --primary-hover: #67e8f9;       /* lighter cyan */
+  --primary-foreground: #03070d;  /* near-black for text on cyan */
+  --muted: #0d1e35;               /* dark navy surface */
+  --muted-foreground: #64748b;    /* muted slate */
+  --border: #162844;              /* subtle navy border */
+  --input: #0d1e35;
+  --ring: #22d3ee;
+  --success: #34d399;             /* emerald green */
+  --success-muted: #022c22;
+  --card: #09172a;                /* deep card surface */
+  --card-foreground: #e2e8f0;
+  --radius: 12px;
+
+  --glow-primary: rgba(34, 211, 238, 0.18);
+  --glow-success: rgba(52, 211, 153, 0.15);
+  --gradient-start: rgba(34, 211, 238, 0.07);
+  --gradient-end: rgba(14, 165, 233, 0.04);
+
+  /* Extra accent for gradients */
+  --accent-blue: #3b82f6;
+  --accent-teal: #14b8a6;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Light theme ──────────────────────────────────────── */
+.light {
+  --background: #f8fafc;          /* cool off-white */
+  --foreground: #0c1a2e;          /* deep navy text */
+  --primary: #0284c7;             /* sky-600 — rich blue */
+  --primary-hover: #0ea5e9;       /* sky-500 */
+  --primary-foreground: #ffffff;
+  --muted: #e0f2fe;               /* sky-100 */
+  --muted-foreground: #374151;    /* dark gray */
+  --border: #bae6fd;              /* sky-200 */
+  --input: #f0f9ff;               /* sky-50 */
+  --ring: #0284c7;
+  --success: #059669;             /* emerald-600 */
+  --success-muted: #d1fae5;
+  --card: #ffffff;
+  --card-foreground: #0c1a2e;
+
+  --glow-primary: rgba(2, 132, 199, 0.12);
+  --glow-success: rgba(5, 150, 105, 0.12);
+  --gradient-start: rgba(2, 132, 199, 0.06);
+  --gradient-end: rgba(14, 165, 233, 0.03);
+
+  --accent-blue: #2563eb;
+  --accent-teal: #0d9488;
+}
+
+/* ── Theme transitions ────────────────────────────────── */
+*,
+*::before,
+*::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    color 0.15s ease;
+}
+
+[data-no-theme-transition] {
+  transition: none !important;
+}
+
+/* ── Base ─────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
+  background-color: var(--background);
   color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* ── Typography ───────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ── Custom Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ── Gradient text utility ────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent-teal, #14b8a6) 50%, var(--accent-blue, #3b82f6) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Section padding ──────────────────────────────────── */
+.section-padding {
+  padding: 5rem 0;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 7rem 0;
   }
+}
+
+/* ── Container ────────────────────────────────────────── */
+.container-wide {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-wide {
+    padding: 0 2.5rem;
+  }
+}
+
+/* ── Noise texture overlay ────────────────────────────── */
+.noise {
+  position: relative;
+}
+.noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Timeline ─────────────────────────────────────────── */
+.timeline-line {
+  position: absolute;
+  left: 19px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--primary),
+    rgba(34, 211, 238, 0.08)
+  );
+}
+
+/* ── Custom Cursor ────────────────────────────────────── */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease;
+}
+
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid rgba(34, 211, 238, 0.45);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease,
+    opacity 0.2s ease;
+}
+
+/* ── Bento Grid ───────────────────────────────────────── */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ── Glassmorphism card ───────────────────────────────── */
+.glass-card {
+  background: rgba(17, 17, 19, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.light .glass-card {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* ── Typing cursor ────────────────────────────────────── */
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: var(--primary);
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  from,
+  to {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── Pulsing availability dot ─────────────────────────── */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--success);
+  border-radius: 50%;
+  position: relative;
+}
+.pulse-dot::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: var(--success);
+  opacity: 0.3;
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* ── Gradient border card ─────────────────────────────── */
+.gradient-border {
+  position: relative;
+  border-radius: var(--radius);
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: calc(var(--radius) + 1px);
+  background: linear-gradient(135deg, var(--primary), var(--accent-teal, #14b8a6), var(--accent-blue, #3b82f6));
+  z-index: -1;
+  opacity: 0.6;
+}
+
+/* ── Section heading underline ────────────────────────── */
+.section-heading {
+  display: inline-block;
+  position: relative;
+}
+.section-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 40%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), transparent);
+  border-radius: 2px;
+}
+
+/* ── Skill badge hover glow ───────────────────────────── */
+.skill-badge {
+  transition: all 0.2s ease;
+}
+.skill-badge:hover {
+  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.4);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.2);
+  transform: translateY(-1px);
+}
+
+/* ── Focus visible ring ───────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
