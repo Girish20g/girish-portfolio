@@ -170,7 +170,7 @@ export function About() {
               {/* Email CTA */}
               <div className="mt-6 p-5 rounded-xl border border-border bg-card">
                 <p className="text-sm text-muted-foreground mb-3">
-                  Have a project in mind? Let's chat.
+                  {"Have a project in mind? Let's chat."}
                 </p>
                 <a
                   href={`mailto:${personalInfo.email}`}

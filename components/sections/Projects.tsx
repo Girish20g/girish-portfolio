@@ -40,13 +40,13 @@ export function Projects() {
           className="mb-12"
         >
           <span className="text-primary text-sm font-semibold tracking-widest uppercase">
-            What I've Built
+            {"What I've Built"}
           </span>
           <h2 className="text-4xl md:text-5xl font-display font-bold mt-2">
             Featured <span className="gradient-text">Projects</span>
           </h2>
           <p className="text-muted-foreground mt-3 max-w-xl">
-            A selection of projects I've worked on — from AI-powered platforms to real-time enterprise systems.
+            {"A selection of projects I've worked on — from AI-powered platforms to real-time enterprise systems."}
           </p>
         </motion.div>
 

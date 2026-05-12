@@ -22,7 +22,7 @@ export function Experience() {
           className="mb-12"
         >
           <span className="text-primary text-sm font-semibold tracking-widest uppercase">
-            Where I've Worked
+            {"Where I've Worked"}
           </span>
           <h2 className="text-4xl md:text-5xl font-display font-bold mt-2">
             Work <span className="gradient-text">Experience</span>

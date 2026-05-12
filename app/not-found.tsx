@@ -11,7 +11,7 @@ export default function NotFound() {
           Oops! Page not found
         </h1>
         <p className="text-muted-foreground mb-8">
-          Looks like this route doesn't exist — even my TypeScript types couldn't find it 😄
+          {"Looks like this route doesn't exist — even my TypeScript types couldn't find it 😄"}
         </p>
         <Link
           href="/"

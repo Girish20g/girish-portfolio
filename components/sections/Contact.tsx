@@ -118,11 +118,11 @@ export function Contact() {
             Get In Touch
           </span>
           <h2 className="text-4xl md:text-5xl font-display font-bold mt-2">
-            Let's Build Something{" "}
+            {"Let's Build Something "}
             <span className="gradient-text">Together</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
-            I'm currently open to new opportunities. Whether you have a project,
+            {"I'm currently open to new opportunities. Whether you have a project,"}
             a job opportunity, or just want to say hi — my inbox is always open!
           </p>
         </motion.div>

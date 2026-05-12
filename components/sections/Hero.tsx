@@ -71,11 +71,9 @@ function useScrambleText(target: string, startDelay = 200) {
 
   useEffect(() => {
     let frame = 0;
-    let started = false;
     const totalFrames = target.length * 3;
 
     const timer = setTimeout(() => {
-      started = true;
       const animate = () => {
         frame++;
         const progress = frame / totalFrames;
